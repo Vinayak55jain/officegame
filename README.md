@@ -4,11 +4,19 @@ A quiet co-op picture puzzle for 2–6 players. Each player sees a different par
 
 ## Run locally
 
-Requires Node.js 18 or newer.
+Requires Node.js 20 or newer.
 
 ```sh
 npm install
 npm test
+npm start
+```
+
+Set `MONGODB_URI` to your MongoDB Atlas connection string before starting the server. In PowerShell:
+
+```powershell
+$env:MONGODB_URI = "mongodb+srv://..."
+$env:MONGODB_DB = "jinx"
 npm start
 ```
 
@@ -22,8 +30,10 @@ Open `http://localhost:3000` and join the same room from multiple browsers or ph
 - A square tapped by one player fills. Matching taps Jinx and lock that square for the next round; the players who matched sit out with a red screen while teammates can still pick. New collisions are counted each round.
 - Finish three pictures. The team scores together.
 
-## Storage and realtime
+## MongoDB and realtime
 
-Room state and tournament scores currently live in server memory. They are lost when the Node process restarts, and this single-process setup is intended for local/demo use only. The browser polls for updates; this keeps the first version easy to run without a separate WebSocket or Redis service. For a deployed multi-instance game, move state to shared Redis or MongoDB and use a shared realtime transport.
+Rooms, events, and tournament scores are stored in MongoDB. Room updates use a database lock so requests from different Vercel function instances cannot overwrite one another. Room, event, and score documents expire after 24 hours. The browser polls for updates, so no separate WebSocket service is required.
+
+For Vercel, add `MONGODB_URI` and optionally `MONGODB_DB` under the project's Environment Variables, then redeploy. Keep the connection string private; do not commit it. Create a MongoDB database user with only the permissions the app needs and allow the Vercel deployment to reach the Atlas cluster.
 
 The server sends each player only their own visible squares while the puzzle is in progress. The target picture is sent to clients only after that puzzle ends.

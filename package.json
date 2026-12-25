@@ -1,0 +1,17 @@
+{
+  "name": "jinx-co-op-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A silent co-op puzzle game for teams",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.1",
+    "qrcode": "^1.5.4"
+  }
+}
