@@ -1,6 +1,18 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { makeVisibility, puzzleScore, resolveRound } = require("../lib/game");
+const restoreApiPath = require("../lib/vercel-api-path");
+
+test("rewritten API paths preserve route segments and original query parameters", () => {
+  const request = {
+    url: "/api/index?__apiPath=rooms/EV285&token=room-token",
+    headers: { host: "officegame-five.vercel.app" }
+  };
+
+  restoreApiPath(request);
+
+  assert.equal(request.url, "/api/rooms/EV285?token=room-token");
+});
 
 test("one tap fills a square while matching taps jinx and lock it", () => {
   const result = resolveRound({ a: 4, b: 7, c: 7 }, [1]);

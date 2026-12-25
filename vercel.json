@@ -3,11 +3,31 @@
   "buildCommand": null,
   "outputDirectory": "public",
   "functions": {
-    "api/[...path].js": {
+    "api/index.js": {
       "maxDuration": 30
     }
   },
   "rewrites": [
+    {
+      "source": "/api/rooms/:code/:action",
+      "destination": "/api/index?__apiPath=rooms/:code/:action"
+    },
+    {
+      "source": "/api/rooms/:code",
+      "destination": "/api/index?__apiPath=rooms/:code"
+    },
+    {
+      "source": "/api/rooms",
+      "destination": "/api/index?__apiPath=rooms"
+    },
+    {
+      "source": "/api/events/:code",
+      "destination": "/api/index?__apiPath=events/:code"
+    },
+    {
+      "source": "/api/events",
+      "destination": "/api/index?__apiPath=events"
+    },
     {
       "source": "/room/:code",
       "destination": "/"

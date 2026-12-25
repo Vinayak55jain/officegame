@@ -34,6 +34,6 @@ Open `http://localhost:3000` and join the same room from multiple browsers or ph
 
 Rooms, events, and tournament scores are stored in MongoDB. Room updates use a database lock so requests from different Vercel function instances cannot overwrite one another. Room, event, and score documents expire after 24 hours. The browser polls for updates, so no separate WebSocket service is required.
 
-For Vercel, add `MONGODB_URI` and optionally `MONGODB_DB` under the project's Environment Variables, then redeploy. Keep the connection string private; do not commit it. Create a MongoDB database user with only the permissions the app needs and allow the Vercel deployment to reach the Atlas cluster.
+For Vercel, add `MONGODB_URI` and optionally `MONGODB_DB` under the project's Environment Variables, then redeploy. Keep the connection string private; do not commit it. Create a MongoDB database user with only the permissions the app needs and allow the Vercel deployment to reach the Atlas cluster. The `/api/*` rewrite routes nested room and event requests through the shared function.
 
 The server sends each player only their own visible squares while the puzzle is in progress. The target picture is sent to clients only after that puzzle ends.
